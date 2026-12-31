@@ -1468,17 +1468,23 @@ async function submitPay(){
     }
 })();
 
-/* 邀请码登录提示 */
+/* 邀请码 / 第三方登录提示 */
 (function(){
+    var tips = [];
     try{
         if(sessionStorage.getItem("inviteLogin")==="1"){
             sessionStorage.removeItem("inviteLogin");
-            var tips = (sessionStorage.getItem("inviteTips")||"").split("|").filter(Boolean);
+            tips = (sessionStorage.getItem("inviteTips")||"").split("|").filter(Boolean);
             sessionStorage.removeItem("inviteTips");
+        }
+        var q = new URLSearchParams(location.search);
+        var ot = q.get("oauth_tips");
+        if(ot) tips = tips.concat(ot.split("|").filter(Boolean));
+        if(tips.length){
             var el = document.getElementById("inviteTip");
             var tx = document.getElementById("inviteTipText");
             if(el && tx){
-                tx.innerText = tips.length ? tips.join("；") + "。" : "建议尽快修改密码，避免与他人共用同一个账号。";
+                tx.innerText = tips.join("；") + "。";
                 el.style.display = "block";
             }
         }
