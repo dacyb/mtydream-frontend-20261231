@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户主页</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#eaf1ff 0%,#f6f8ff 45%,#eef4ff 100%);color:#24304f}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;padding:14px 20px;border-radius:16px;box-shadow:0 4px 20px rgba(79,124,255,.08);border:1px solid #eef2ff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1e2a4a}
+.brand h2{font-size:18px}
+.back{font-size:13px;color:#4f7cff;text-decoration:none}
+.profile{display:flex;align-items:center;gap:14px;margin:22px 2px 16px}
+.avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f7cff,#6ec3ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;box-shadow:0 4px 12px rgba(79,124,255,.3)}
+.profile .pname{font-size:20px;font-weight:700;color:#1e2a4a;word-break:break-all}
+.profile .pmeta{font-size:13px;color:#8b95ad;margin-top:3px}
+.file-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid #f0f3fa;border-radius:12px;margin-bottom:8px;gap:10px;flex-wrap:wrap;background:#fff;transition:.15s}
+.file-item:hover{border-color:#c9d8ff;box-shadow:0 3px 12px rgba(79,124,255,.1);background:#fbfcff}
+.file-info{flex:1;min-width:180px;display:flex;align-items:center;gap:12px}
+.f-ico{font-size:22px}
+.file-name{font-weight:600;word-break:break-all;color:#24304f}
+.file-meta{font-size:12px;color:#98a2b8;margin-top:3px}
+.action-group{display:flex;gap:5px;flex-wrap:wrap}
+.ico-btn{border:1px solid #e6ecf7;background:#fff;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:15px;color:#4f7cff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ico-btn:hover{background:#f0f5ff}
+.empty{text-align:center;color:#8b95ad;padding:48px 10px;font-size:14px}
+.foot{margin-top:34px;text-align:center;font-size:12px;color:#9aa3b8}
+/* 站点说明卡（信任度） */
+.trust-card{background:rgba(255,255,255,.72);border:1px solid #eef2ff;border-radius:16px;padding:18px 20px;margin:16px 2px 4px;box-shadow:0 4px 20px rgba(79,124,255,.08)}
+.trust-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.trust-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+.trust-name{font-size:16px;font-weight:700;color:#1e2a4a}
+.trust-tag{font-size:12px;color:#4f7cff;background:#eef3ff;border:1px solid #dbe7ff;border-radius:999px;padding:2px 10px}
+.trust-desc{font-size:13px;color:#55607a;line-height:1.8;margin:6px 0 12px}
+.trust-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;margin-bottom:12px}
+.trust-meta div{font-size:12px;color:#6b7690;line-height:1.7}
+.trust-meta b{color:#2b3a67;font-weight:600}
+.trust-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.trust-links a{color:#4f7cff;text-decoration:none}
+.trust-links a:hover{text-decoration:underline}
+.foot a{color:#4f7cff;text-decoration:none}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar">
+        <a class="brand" href="index.html"><span class="avatar" style="width:38px;height:38px;font-size:17px;border-radius:11px">☁️</span><h2>mtydream共享云盘</h2></a>
+        <a class="back" href="index.html">返回首页</a>
+    </div>
+    <div class="trust-card">
+        <div class="trust-head">
+            <span class="trust-dot"></span>
+            <span class="trust-name">mtydream共享云盘</span>
+            <span class="trust-tag">个人项目 · V2.2.3</span>
+        </div>
+        <p class="trust-desc">由个人开发者 Mty 独立搭建维护的轻量网盘，用于小范围文件分享与存档；不提供商业服务，不承诺永久保存，重要文件请自行备份。</p>
+        <div class="trust-meta">
+            <div><b>文件存放位置：</b>本站服务器本地磁盘（美国公益免费虚拟主机）</div>
+            <div><b>密码加密方式：</b>密码加盐哈希存储（不可逆），文件不做端到端加密</div>
+            <div><b>公开文件保留策略：</b>无专门定时清理策略，文件保留至用户主动删除；空间紧张时可能清理</div>
+            <div><b>反馈邮箱：</b>2440754208@qq.com</div>
+        </div>
+        <div class="trust-links">
+            <a href="about.html">关于本站</a>
+            <a href="terms.html">用户协议</a>
+            <a href="privacy.html">隐私政策</a>
+        </div>
+    </div>
+    <div id="profile"></div>
+    <div id="list"></div>
+    <div class="foot">
+        <div class="foot-links">
+            <a href="about.html">关于本站</a>
+            <a href="terms.html">用户协议</a>
+            <a href="privacy.html">隐私政策</a>
+            <a href="home.html">公开文件</a>
+            <a href="mailto:2440754208@qq.com">反馈邮箱</a>
+        </div>
+        <div style="margin-top:6px">© 2026 mtydream共享云盘 · V2.2.3 · 最后更新2026-12-31</div>
+    </div>
+</div>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// 长文件名中间省略，保留扩展名；title 显示全名
+function truncName(name){
+  name=String(name); if(name.length<=24) return name;
+  var dot=name.lastIndexOf('.');
+  var ext=dot>0?name.slice(dot):'';
+  var base=dot>0?name.slice(0,dot):name;
+  if(base.length>20) return base.slice(0,14)+'…'+base.slice(-6)+ext;
+  return name;
+}
+// 相对时间；title 保留完整时间戳
+function relTime(ts){
+  var diff=Math.floor(Date.now()/1000-(ts||0));
+  if(diff<60)return'刚刚';
+  if(diff<3600)return Math.floor(diff/60)+' 分钟前';
+  if(diff<86400)return Math.floor(diff/3600)+' 小时前';
+  if(diff<86400*30)return Math.floor(diff/86400)+' 天前';
+  var d=new Date((ts||0)*1000);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function ico(ext){
+  if(['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext)) return '🖼';
+  if(['zip','rar','7z','tar','gz'].includes(ext)) return '🗜';
+  if(['pdf','doc','docx','xls','xlsx','csv','txt','md'].includes(ext)) return '📄';
+  if(['mp4','avi','mov','mkv','webm'].includes(ext)) return '🎬';
+  if(['mp3','wav','flac','aac','ogg'].includes(ext)) return '🎵';
+  if(['html','htm','sb3','sb2','py','js','css','php','java','go'].includes(ext)) return '💻';
+  if(['exe','apk','jar','sh'].includes(ext)) return '⚙️';
+  return '📁';
+}
+var u = decodeURIComponent(location.pathname.split('/').pop().replace(/\.html$/,''));
+var profile=document.getElementById('profile'), list=document.getElementById('list');
+
+function renderProfile(name, count, notFound){
+  if(notFound){
+    profile.innerHTML = '<div class="profile"><div class="avatar">?</div><div><div class="pname">用户不存在</div><div class="pmeta">该账号未注册，或主页地址有误</div></div></div>';
+    list.innerHTML = '<div class="empty">📁 没有可展示的公开文件</div>';
+    return;
+  }
+  profile.innerHTML = '<div class="profile"><div class="avatar">'+esc(name.substr(0,1))+'</div><div><div class="pname">'+esc(name)+'</div><div class="pmeta">公开文件 '+count+' 个</div></div></div>';
+}
+
+fetch('user_home.php?u='+encodeURIComponent(u)+'&json=1').then(r=>r.json()).then(d=>{
+  document.title = d.name + ' · mtydream共享云盘';
+  if(!d.exists){ renderProfile(d.name, 0, true); return; }
+  renderProfile(d.name, d.files.length, false);
+  if(!d.files.length){ list.innerHTML = '<div class="empty">📁 该用户还没有公开文件</div>'; return; }
+  list.innerHTML = d.files.map(f=>{
+    var pv = f.img ? '<a class="ico-btn" title="预览" href="'+esc(f.dl)+'&preview=1" target="_blank">👁</a>' : '';
+    return '<div class="file-item"><div class="file-info"><span class="f-ico">'+ico(f.ext)+'</span><div><div class="file-name" title="'+esc(f.name)+'">'+esc(truncName(f.name))+'</div><div class="file-meta" title="'+esc(f.time)+'">'+esc(f.size)+'｜'+relTime(f.ts)+'｜下载'+f.download_count+'次</div></div></div><div class="action-group"><a class="ico-btn" title="下载" href="'+esc(f.dl)+'">⬇</a>'+pv+'</div></div>';
+  }).join('');
+}).catch(()=>{
+  renderProfile(u, 0, true);
+});
+</script>
+</body>
+</html>
