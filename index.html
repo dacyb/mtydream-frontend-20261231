@@ -14,6 +14,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink)}
 
+/* ---------- 骨架：左侧常驻竖栏 + 右侧滚动正文 ---------- */
 .wrap{display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);max-width:1440px;margin:0 auto}
 
 .rail{
@@ -39,6 +40,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .rail-links a:hover{color:var(--ink);border-color:var(--line-2)}
 .rail-meta{margin-top:34px;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
 
+/* ---------- 右栏 ---------- */
 .flow{padding:64px 56px 0 60px}
 .sec{margin-bottom:92px}
 .sec:last-of-type{margin-bottom:64px}
@@ -47,6 +49,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .sec-head h2{margin:0;font-size:26px;line-height:1.25;letter-spacing:-.03em;font-weight:800}
 .sec-head p{grid-column:2;margin:10px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.7;max-width:30em}
 
+/* 功能：编号行，不是卡片 */
 .feat{list-style:none;margin:0;padding:0}
 .feat li{
   display:grid;grid-template-columns:52px 1fr;gap:0 8px;
@@ -61,16 +64,19 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .feat h3{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-.015em}
 .feat p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2);max-width:36em}
 
+/* 三步：横向数字 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:26px}
 .steps .no{font-size:32px;font-weight:800;letter-spacing:-.04em;color:var(--line-2);font-variant-numeric:tabular-nums;line-height:1}
 .steps h3{margin:14px 0 7px;font-size:15.5px;font-weight:700}
 .steps p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
 
+/* 安全清单 */
 .checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .checks li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2);line-height:1.7}
 .checks .ck{flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--ink);color:#fff;
   font-size:10px;display:grid;place-items:center;font-weight:700}
 
+/* 常见问题：压掉全站卡片化的 FAQ，恢复细线列表 */
 .faq{border-top:1px solid var(--line)}
 .faq details{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;
   border-radius:0!important;box-shadow:none!important;padding:0!important}	
@@ -82,6 +88,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .faq summary:hover{color:#000}
 .faq p{margin:0!important;padding:0 34px 20px 0!important;font-size:14px;line-height:1.85;color:var(--ink-2);max-width:36em}
 
+/* 收尾：黑色横条 */
 .band{background:var(--ink);border-radius:16px;padding:44px 40px;margin-bottom:56px}
 .band h2{margin:0 0 10px;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:800;color:#fff}
 .band p{margin:0 0 26px;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.7)}
@@ -92,10 +99,11 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 
 footer{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;
   border-top:1px solid var(--line);padding:24px 0 30px;font-size:12.5px;color:var(--ink-3)}
-footer .links{display:flex;flex-wrap:wrap;gap:18px}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--ink-3);text-decoration:none;transition:color .16s}
 footer a:hover{color:var(--ink)}
 
+/* 入场：只做一次，引导视线 */
 @keyframes v2Rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .rail-top .logo,.rail .kicker,.rail h1,.rail p,.rail-bottom{animation:v2Rise .6s cubic-bezier(.22,.61,.36,1) both}
 .rail .kicker{animation-delay:.03s}
@@ -103,6 +111,7 @@ footer a:hover{color:var(--ink)}
 .rail p{animation-delay:.14s}
 .rail-bottom{animation-delay:.2s}
 
+/* ---------- 移动端：竖栏回到顶部 ---------- */
 @media (max-width:980px){
   .wrap{grid-template-columns:1fr}
   .rail{position:relative;height:auto;padding:36px 22px 30px;border-right:0;border-bottom:1px solid var(--line)}
